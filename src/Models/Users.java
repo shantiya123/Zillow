@@ -2,7 +2,7 @@ package Models;
 
 import java.util.Scanner;
 
-public class Users {
+public class Users extends models{
     private String name;
     private String password;
 
