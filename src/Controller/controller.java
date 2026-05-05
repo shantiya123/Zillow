@@ -10,7 +10,7 @@ public class controller {
 
     public controller(String path) {
         this.path = path;
-        System.out.println(this.path);
+       // System.out.println(this.path);
         Router router = new Router(this.path);
 
        // System.out.println(router);
