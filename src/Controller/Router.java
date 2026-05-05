@@ -1,0 +1,62 @@
+package Controller;
+
+import views.Home;
+import views.base;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Router {
+    public static Map<String , Class<? extends base>> urlPatterns = new HashMap<>();
+    private String path;
+
+    public static void Register(String path , Class<? extends base> cbv){
+        urlPatterns.put(path , cbv);
+    }
+
+    //URls
+    {
+        Register("null/start/a" , Home.class);
+        Register("null/start" , Home.class);
+
+
+
+    }
+
+
+    public Router(String path) {
+        this.path = path;
+
+        try {
+            Rout(path);
+        } catch (NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        } catch (InvocationTargetException e) {
+            throw new RuntimeException(e);
+        } catch (InstantiationException e) {
+            throw new RuntimeException(e);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void Rout(String path) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        try{
+            Class<? extends  base > controllerClass = urlPatterns.get(path);
+           // System.out.println(urlPatterns.isEmpty());
+            //System.out.println(urlPatterns.get("null/start/a"));
+            if (controllerClass == null) {
+                System.out.println("404  ");
+            }else {
+                base cbv = controllerClass.getDeclaredConstructor().newInstance();
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
+
+
+    }
+
+}
