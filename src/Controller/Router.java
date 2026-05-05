@@ -1,6 +1,8 @@
 package Controller;
 
 import views.Home;
+import views.Loginview;
+import views.SignupView;
 import views.base;
 
 import java.lang.reflect.InvocationTargetException;
@@ -17,8 +19,10 @@ public class Router {
 
     //URls
     {
-        Register("null/start/a" , Home.class);
-        Register("null/start" , Home.class);
+        Register("start" , Home.class);
+        //Register("" , Home.class);
+        Register("start/login" , Loginview.class);
+        Register("start/signup" , SignupView.class);
 
 
 

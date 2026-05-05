@@ -3,16 +3,15 @@ package Controller;
 import java.util.ArrayList;
 
 public class controller {
-    public static String path;
-    private String input;
+    public String path;
     private String output;
 
     public static ArrayList<controller> History = new ArrayList<>();
 
-    public controller(String input) {
-        this.input = input;
-        path += "/" + input;
-        Router router = new Router(path);
+    public controller(String path) {
+        this.path = path;
+        System.out.println(this.path);
+        Router router = new Router(this.path);
 
        // System.out.println(router);
     }
@@ -27,5 +26,10 @@ public class controller {
     public static void addtoHistory(controller ctr){
         History.add(ctr);
     }
+/*
+    public static void Redirect( String newpath){
+        this.path = newpath;
+    }
+    */
 
 }
