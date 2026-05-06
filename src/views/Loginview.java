@@ -1,13 +1,14 @@
 package views;
 
+import Models.Users;
+
 public class Loginview extends base {
     {
         setOutput("Login page");
         setOutput("Enter your username :");
-        Answer();
-        String username = answer;
+        String username = Answer();
         setOutput("Enter your Password :");
-        Answer();
-        String password = answer;
+        String password = Answer();
+        //Users.setCurrentUser();
     }
 }

@@ -1,14 +1,15 @@
 package Models.House;
 
 import Models.Users;
+import Models.models;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public abstract class house {
+public abstract class house extends models {
     public static Map<Integer , Double> erea_coefficient = new HashMap<>();
 
-    public static int Basepricepermetter = 100;
+    public static int Basepricepermetter = 100_000_000;
     private int Area ;
     private int bedrooms;
     private int bathrooms;
@@ -29,6 +30,7 @@ public abstract class house {
         this.home_erea = home_erea;
         this.owner = owner;
         this.situation = situation;
+
     }
 
     {
@@ -38,9 +40,8 @@ public abstract class house {
         erea_coefficient.put(4 , 0.8);
 
     }
-    public void setBaseprice(int baseprice) {
+    public void setBasePrice() {
         this.baseprice = this.Area * Basepricepermetter * erea_coefficient.get(this.home_erea);
-
     }
 
     public void setPrice(double price) {
@@ -63,4 +64,14 @@ public abstract class house {
         return floors;
     }
 
+    public double getPrice() {
+        return price;
+    }
+
+    public abstract void CalculatePrice();
+
+    @Override
+    public <T extends models> T get(String data) {
+        return null;
+    }
 }

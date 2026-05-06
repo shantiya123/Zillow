@@ -5,8 +5,7 @@ import Models.Users;
 public class Penthouse extends house{
     private double TerraceArea;
     private static double LuxuryCoefficient = 1.5;
-    private double TerracePricePerMeter = 40;
-
+    private static double TerracePricePerMete = 30;
 
     public Penthouse(int area, int rooms, int bathrooms,
                      int floors, int home_erea, Users owner, situation situation , double TerraceArea ) {
@@ -15,6 +14,8 @@ public class Penthouse extends house{
 
     }
 
-
-
+    @Override
+    public void CalculatePrice() {
+        setPrice(getBaseprice() * LuxuryCoefficient + (TerraceArea * TerracePricePerMete));
+    }
 }

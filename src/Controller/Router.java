@@ -1,9 +1,6 @@
 package Controller;
 
-import views.Home;
-import views.Loginview;
-import views.SignupView;
-import views.base;
+import views.*;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
@@ -23,9 +20,9 @@ public class Router {
         //Register("" , Home.class);
         Register("start/login" , Loginview.class);
         Register("start/signup" , SignupView.class);
+        Register("start/AddHouse" , addAnewHouse.class
 
-
-
+        );
     }
 
 

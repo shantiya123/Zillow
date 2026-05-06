@@ -1,0 +1,64 @@
+package views;
+
+import Models.House.*;
+import Models.Users;
+
+import java.util.*;
+
+public class addAnewHouse extends base{
+    {
+        //Map<String , Class<? extends house>> hosetype = new HashMap<>();
+        List<String> baseInformation = new ArrayList<>(Arrays.asList(""));
+        setOutput("OK let's add a new house ");
+        setOutput("which one do you have ? \n (1) Apartment \n (2) Penthouse \n (3) Villa");
+        type housetype = null;
+        switch (Answer()){
+            case "1":housetype = type.Apartment;
+            case "2":housetype = type.Penthouse;
+            case "3":housetype = type.Villa;
+        }
+
+
+        setOutput("What do you wanna do with your property ? \n (1)Just for rent \n (2)Just for sale \n (3)Both sale and Rent");
+        situation situ = null;
+        switch (Answer()){
+            case "1":
+                situ = situation.jost_for_rent;
+            case "2":
+                situ = situation.Just_for_Sale;
+            case "3":
+                situ = situation.both_sale_and_rent;
+        }
+
+
+        setOutput("Enter the area :");
+        int Area = Integer.parseInt(Answer());
+        setOutput("How many bedrooms do you have ?:");
+        int bedrooms = Integer.parseInt(Answer());
+        setOutput("And how many bathrooms ? :");
+        int bathrooms = Integer.parseInt(Answer());
+        setOutput("Enter the number of floors :");
+        int floors = Integer.parseInt(Answer());
+        setOutput("In which erea are you ?:");
+        int home_erea = Integer.parseInt(Answer());
+        //TODO: change this to currentUser
+        Users u = new Users("admin" , "1234560");
+        if (housetype == type.Apartment){
+            Apartment apartment = new Apartment(Area , bedrooms , bathrooms , floors ,home_erea , u , situ);
+            apartment.save();
+        } else if (housetype == type.Villa) {
+            setOutput("Enter the erea of the yard ");
+            int YardErea = Integer.parseInt(Answer());
+            Villa villa = new Villa(Area , bedrooms , bathrooms , floors ,home_erea , u , situ , YardErea);
+            villa.save();
+        } else if (housetype == type.Penthouse) {
+            setOutput("Enter the area of the terrace");
+            double TeraceErea = Integer.parseInt(Answer());
+            Penthouse penthouse = new Penthouse(Area , bedrooms , bathrooms , floors ,home_erea , u , situ , TeraceErea);
+            penthouse.save();
+        }
+
+        setOutput("your property has been Registered");
+    }
+
+}

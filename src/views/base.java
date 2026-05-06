@@ -15,7 +15,6 @@ public abstract class base {
         commands.put("/h" , "start/help");
 
     }
-    protected String answer;
     public void setOutput(String outp){
         output output = new output(outp);
     };
@@ -29,10 +28,10 @@ public abstract class base {
         Redirect(path);
     }
 
-    protected void Answer(){
+    protected String Answer(){
 
         Scanner sc = new Scanner(System.in);
-        answer = sc.nextLine();
+        return sc.nextLine();
     }
     protected void addcommand(String command , String path){
         commands.put(command , path);
