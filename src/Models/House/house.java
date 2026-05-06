@@ -71,7 +71,11 @@ public abstract class house extends models {
     public abstract void CalculatePrice();
 
     @Override
+    public void save() {
+
+    }
+    /*@Override
     public <T extends models> T get(String data) {
         return null;
-    }
+    }*/
 }
