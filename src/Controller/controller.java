@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class controller {
     private static String lastpath;
+    private static controller lastcontroler;
     public String path;
     private String output;
 
@@ -27,6 +28,14 @@ public class controller {
         return lastpath;
     }
 
+    public static void setLastcontroler(controller lastcontroler) {
+        controller.lastcontroler = lastcontroler;
+    }
+
+    public static controller getLastcontroler() {
+        return lastcontroler;
+    }
+
     public String getPath() {
         return path;
     }
@@ -41,10 +50,4 @@ public class controller {
     public static void addtoHistory(controller ctr){
         History.add(ctr);
     }
-/*
-    public static void Redirect( String newpath){
-        this.path = newpath;
-    }
-    */
-
 }

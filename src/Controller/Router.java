@@ -57,15 +57,15 @@ public class Router {
             //System.out.println(urlPatterns.get("null/start/a"));
             if (controllerClass == null) {
                 base.setOutput("Sorry I couldn't recognize your command \ncall (/h) for returning to home");
-                base.Redirect(controller.getLastpath());
+                String answeragain = base.Answer();
+                base.Redirect(base.lastcommands.get(answeragain));
+
             }else {
                 base cbv = controllerClass.getDeclaredConstructor().newInstance();
             }
         }catch (Exception e){
             e.printStackTrace();
         }
-
-
 
     }
 

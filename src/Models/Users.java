@@ -1,10 +1,6 @@
 package Models;
 
-import Models.House.house;
-
-import java.security.PrivilegedAction;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Users extends models{
     private static Users currentUser;
@@ -13,9 +9,9 @@ public class Users extends models{
     private String first_name;
     private String last_name;
     private String password;
-    private int ballance;
+    private double ballance;
 
-    public int getBallance() {
+    public double getBallance() {
         return ballance;
     }
 
@@ -55,9 +51,11 @@ public class Users extends models{
         this.password = password;
     }
 
-    public void increaseBallance(int amount){
+    public void increaseBalance(double amount){
         this.ballance += amount;
     }
+
+    public void decreaseBalance(double amount) {this.ballance -= amount;}
 
     public String getPassword() {
         return password;

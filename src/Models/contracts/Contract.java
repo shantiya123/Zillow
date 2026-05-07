@@ -1,0 +1,61 @@
+package Models.contracts;
+
+import Models.House.house;
+import Models.Users;
+import Models.models;
+
+public class Contract extends models {
+    //protected Users owner;
+    protected Users costumer;
+    protected house thehouse;
+    protected boolean isactive = true;
+    contractType contractType;
+
+    public Contract(Users costumer, house thehouse) {
+        //this.owner = owner;
+        this.costumer = costumer;
+        this.thehouse = thehouse;
+    }
+
+    public void Sale(){
+        setContractType(contractType.Sale);
+        double amount = this.thehouse.getPrice();
+        if(amount < this.costumer.getBallance()){
+            this.thehouse.setSituation(null);
+            this.costumer.decreaseBalance(amount);
+            this.thehouse.getOwner().increaseBalance(amount);
+            this.thehouse.setOwner(this.costumer);
+        } else {
+            DeActive();
+        }
+
+    }
+    public void rent(){
+        setContractType(contractType.Rent);
+        this.thehouse.setTenant(this.costumer);
+        this.thehouse.setSituation(null);
+    }
+
+    public void setContractType(contractType contractType) {
+        this.contractType = contractType;
+    }
+
+    public void DeActive() {
+        this.isactive = false;
+    }
+
+    public house getThehouse() {
+        return thehouse;
+    }
+
+
+    public Users getCostumer() {
+        return costumer;
+    }
+
+
+    @Override
+    public void save() {
+
+    }
+}

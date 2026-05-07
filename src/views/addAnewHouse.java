@@ -23,7 +23,7 @@ public class addAnewHouse extends base{
         situation situ = null;
         switch (Answer()){
             case "1":
-                situ = situation.jost_for_rent;
+                situ = situation.just_for_rent;
             case "2":
                 situ = situation.Just_for_Sale;
             case "3":
