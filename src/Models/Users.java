@@ -48,11 +48,15 @@ public class Users extends models{
     }
 
     public String getName() {
-        return this.first_name + this.last_name;
+        return this.first_name + " " + this.last_name;
     }
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public void increaseBallance(int amount){
+        this.ballance += amount;
     }
 
     public String getPassword() {
@@ -62,4 +66,5 @@ public class Users extends models{
     public static Users getCurrentUser() {
         return currentUser;
     }
+
 }

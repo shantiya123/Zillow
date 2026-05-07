@@ -19,4 +19,17 @@ public class Villa extends house{
     public void CalculatePrice() {
         setPrice(getBaseprice() + YardArea * YardPricePerMeter + getFloors() * FloorPremium);
     }
+
+    public int getYardArea() {
+        return YardArea;
+    }
+
+    @Override
+    public String getDetials() {
+        return "Owner : " + this.getOwner().getName() +
+                "\nArea : " + this.getArea() + "\nBedrooms : " + this.getBedrooms() +
+                "\nBathrooms :" + this.getBathrooms() + "\nFloors : " + this.getFloors() +
+                "\nHome Area : " + this.getHome_erea() + "\nYard's area : " + this.YardArea
+                + "\nAnd the price is :" + this.getPrice();
+    }
 }

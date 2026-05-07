@@ -14,4 +14,13 @@ public class Apartment extends house{
         setPrice(this.getBaseprice() * (1 + 0.3 * getBedrooms() * (1 + 0.01 * this.getFloors())));
     }
 
+    @Override
+    public String getDetials() {
+        return "Owner : " + this.getOwner().getName() +
+                "\nArea : " + this.getArea() + "\nBedrooms : " + this.getBedrooms() +
+                "\nBathrooms :" + this.getBathrooms() + "\nFloors : " + this.getFloors() +
+                "\nHome Area : " + this.getHome_erea()+ "\nAnd the price is :" + this.getPrice();
+
+
+    }
 }

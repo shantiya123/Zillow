@@ -1,6 +1,7 @@
 package Controller;
 
 import views.*;
+import views.myViews.*;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
@@ -17,11 +18,17 @@ public class Router {
     //URls
     {
         Register("start" , Home.class);
-        //Register("" , Home.class);
         Register("start/login" , Loginview.class);
         Register("start/signup" , SignupView.class);
         Register("start/AddHouse" , addAnewHouse.class);
         Register("start/hello" , Hello.class);
+        Register("start/payout" , peyout.class);
+        Register( "start/contracts", myContracts.class );
+        Register("start/Myrentedhouses" , Myrentedhouses.class);
+        Register("start/Forsalehouses" , MyAdvertizements.class);
+        Register("start/Myhouses" , Myhouses.class);
+        Register("start/profile" , Profile.class);
+
 
     }
 
@@ -48,7 +55,7 @@ public class Router {
            // System.out.println(urlPatterns.isEmpty());
             //System.out.println(urlPatterns.get("null/start/a"));
             if (controllerClass == null) {
-                System.out.println("404  ");
+
             }else {
                 base cbv = controllerClass.getDeclaredConstructor().newInstance();
             }

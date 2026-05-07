@@ -1,4 +1,5 @@
 import Controller.controller;
+import Models.Users;
 
 import java.util.Scanner;
 
@@ -6,7 +7,8 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        controller ctr = new controller("start");
+        Users.setCurrentUser(new Users("reza" , "reza" , "ghazavi" , "1234"));
+        controller ctr = new controller("start/hello");
 
     }
 }

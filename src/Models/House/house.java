@@ -21,6 +21,7 @@ public abstract class house extends models {
     private double baseprice;
     private double price;
     private double mounthlyrent ;
+    private boolean IsImmediateSale;
 
     public house(int area, int rooms, int bathrooms, int floors, int home_erea, Users owner, situation situation) {
         Area = area;
@@ -30,7 +31,7 @@ public abstract class house extends models {
         this.home_erea = home_erea;
         this.owner = owner;
         this.situation = situation;
-
+        setID();
     }
 
     {
@@ -42,6 +43,14 @@ public abstract class house extends models {
     }
     public void setBasePrice() {
         this.baseprice = this.Area * Basepricepermetter * erea_coefficient.get(this.home_erea);
+    }
+
+    public boolean isImmediateSale() {
+        return IsImmediateSale;
+    }
+
+    public void setImmediateSale(boolean immediateSale) {
+        IsImmediateSale = immediateSale;
     }
 
     public void setPrice(double price) {
@@ -90,8 +99,21 @@ public abstract class house extends models {
     public void save() {
 
     }
-    /*@Override
-    public <T extends models> T get(String data) {
-        return null;
-    }*/
+
+    public int getArea() {
+        return Area;
+    }
+
+    public int getBathrooms() {
+        return bathrooms;
+    }
+
+    public int getHome_erea() {
+        return home_erea;
+    }
+
+    public abstract String getDetials();
+
+
 }
+

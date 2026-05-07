@@ -2,5 +2,5 @@ package views.myViews;
 
 import views.base;
 
-public class MyAdvertizements extends base {
+public class MyAdvertizements extends myview {
 }

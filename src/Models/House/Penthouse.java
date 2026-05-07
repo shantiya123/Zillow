@@ -18,4 +18,19 @@ public class Penthouse extends house{
     public void CalculatePrice() {
         setPrice(getBaseprice() * LuxuryCoefficient + (TerraceArea * TerracePricePerMete));
     }
+
+    public double getTerraceArea() {
+        return TerraceArea;
+    }
+
+    @Override
+    public String getDetials() {
+        return "Owner : " + this.getOwner().getName() +
+                "\nArea : " + this.getArea() + "\nBedrooms : " + this.getBedrooms() +
+                "\nBathrooms :" + this.getBathrooms() + "\nFloors : " + this.getFloors() +
+                "\nHome Area : " + this.getHome_erea()+ "\nAnd the price is :" + this.getPrice()+
+                "\nTerrace's Area : " + this.getTerraceArea();
+
+
+    }
 }
