@@ -48,6 +48,14 @@ public abstract class house extends models {
         this.price = price;
     }
 
+    public void setSituation(situation situation) {
+        this.situation = situation;
+    }
+
+    public situation getSituation() {
+        return situation;
+    }
+
     public double getMounthlyrent() {
         return mounthlyrent = this.price * 0.004;
     }
@@ -60,12 +68,20 @@ public abstract class house extends models {
         return bedrooms;
     }
 
+    public Users getOwner() {
+        return owner;
+    }
+
     public int getFloors() {
         return floors;
     }
 
     public double getPrice() {
         return price;
+    }
+
+    public Users getTenant() {
+        return tenant;
     }
 
     public abstract void CalculatePrice();

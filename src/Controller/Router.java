@@ -20,9 +20,9 @@ public class Router {
         //Register("" , Home.class);
         Register("start/login" , Loginview.class);
         Register("start/signup" , SignupView.class);
-        Register("start/AddHouse" , addAnewHouse.class
+        Register("start/AddHouse" , addAnewHouse.class);
+        Register("start/hello" , Hello.class);
 
-        );
     }
 
 

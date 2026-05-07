@@ -1,16 +1,32 @@
 package Models;
 
+import Models.House.house;
+
+import java.security.PrivilegedAction;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Users extends models{
     private static Users currentUser;
 
-    private String name;
+    private String username;
+    private String first_name;
+    private String last_name;
     private String password;
+    private int ballance;
 
-    public Users(String name, String password) {
-        this.name = name;
+    public int getBallance() {
+        return ballance;
+    }
+
+    public void setBallance(int ballance) {
+        this.ballance = ballance;
+    }
+
+    public Users(String username, String first_name, String last_name, String password) {
+        this.username = username;
+        this.first_name = first_name;
+        this.last_name = last_name;
         this.password = password;
         setID();
     }
@@ -19,30 +35,20 @@ public class Users extends models{
         Users.currentUser = currentUser;
     }
 
-    /*@Override
-    public Users get(String username) {
-        //TODO: after creating the database
-        return null;
-    }*/
-
     @Override
     public void save() {
         ArrayList<Users> users = loadAll("Users");
         users.add(this);
-        for (Users i : users)
-            System.out.println("kir " + i.getName());
+//        for (Users i : users)
+//            System.out.println("kir " + i.getName());
         saveAll(users , "Users");
-        for (Users i : users)
-            System.out.println("kir 2" + i.getName());
-        System.out.println("parsa has been saved ");
+//        for (Users i : users)
+//            System.out.println("kir 2" + i.getName());
+//        System.out.println("parsa has been saved ");
     }
 
     public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
+        return this.first_name + this.last_name;
     }
 
     public void setPassword(String password) {
@@ -51,5 +57,9 @@ public class Users extends models{
 
     public String getPassword() {
         return password;
+    }
+
+    public static Users getCurrentUser() {
+        return currentUser;
     }
 }

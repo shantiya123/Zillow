@@ -42,7 +42,7 @@ public class addAnewHouse extends base{
         setOutput("In which erea are you ?:");
         int home_erea = Integer.parseInt(Answer());
         //TODO: change this to currentUser
-        Users u = new Users("admin" , "1234560");
+        Users u = new Users("admin" , "reza","ghazavi" , "1234");
         if (housetype == type.Apartment){
             Apartment apartment = new Apartment(Area , bedrooms , bathrooms , floors ,home_erea , u , situ);
             apartment.save();
