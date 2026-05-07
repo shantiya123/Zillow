@@ -60,6 +60,8 @@ public class addAnewHouse extends base{
         }
 
         setOutput("your property has been Registered");
+
+        Redirect("start/profile");
     }
 
 }

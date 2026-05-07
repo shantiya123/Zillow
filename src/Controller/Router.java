@@ -28,6 +28,7 @@ public class Router {
         Register("start/Forsalehouses" , MyAdvertizements.class);
         Register("start/Myhouses" , Myhouses.class);
         Register("start/profile" , Profile.class);
+        Register("start/allhouses" , Allhouses.class);
 
 
     }
@@ -55,7 +56,8 @@ public class Router {
            // System.out.println(urlPatterns.isEmpty());
             //System.out.println(urlPatterns.get("null/start/a"));
             if (controllerClass == null) {
-
+                base.setOutput("Sorry I couldn't recognize your command \ncall (/h) for returning to home");
+                base.Redirect(controller.getLastpath());
             }else {
                 base cbv = controllerClass.getDeclaredConstructor().newInstance();
             }

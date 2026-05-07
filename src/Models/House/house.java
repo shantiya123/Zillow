@@ -114,6 +114,10 @@ public abstract class house extends models {
 
     public abstract String getDetials();
 
+    public String getSimpleDetails(){
+        return "House "+ this.getArea() +"metters from " + this.getOwner().getName() +
+                "in " + this.getHome_erea() + "ID :" + this.getID();
+    }
 
 }
 

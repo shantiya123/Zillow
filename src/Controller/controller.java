@@ -3,6 +3,7 @@ package Controller;
 import java.util.ArrayList;
 
 public class controller {
+    private static String lastpath;
     public String path;
     private String output;
 
@@ -10,10 +11,24 @@ public class controller {
 
     public controller(String path) {
         this.path = path;
+        if(path != null)
+            setLastpath(path);
+        //System.out.println("I've set the path " + getLastpath());
        // System.out.println(this.path);
         Router router = new Router(this.path);
-
        // System.out.println(router);
+    }
+
+    public static void setLastpath(String lastpath) {
+        controller.lastpath = lastpath;
+    }
+
+    public static String getLastpath() {
+        return lastpath;
+    }
+
+    public String getPath() {
+        return path;
     }
 
     public void setOutput(String output) {

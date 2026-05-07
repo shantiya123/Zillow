@@ -15,11 +15,11 @@ public abstract class base {
         commands.put("/h" , "start/help");
 
     }
-    public void setOutput(String outp){
+    public static void setOutput(String outp){
         output output = new output(outp);
     };
 
-    public void Redirect(String path){
+    public static void Redirect(String path){
         //System.out.println(path);
         controller ctr = new controller(path);
     }
