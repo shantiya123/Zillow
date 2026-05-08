@@ -53,6 +53,17 @@ public class Contract extends models {
         return costumer;
     }
 
+    public contractType getContractType() {
+        return contractType;
+    }
+
+    public String getDetails(){
+        return "Owner :" + this.thehouse.getOwner().getName() + "Costumer :" + this.costumer.getName() +
+                "================" + this.thehouse.getDetials();
+    }
+    public String getSimpleDetails(){
+        return "owner :" + this.thehouse.getOwner().getName() + "price :"+this.thehouse.getPrice() + getID();
+    }
 
     @Override
     public void save() {

@@ -46,7 +46,7 @@ public class Allhouses extends base {
                     setOutput("Sorry this house is not for sale");
                 }
             } else if (Answer().equals("r")) {
-                if (wantedHouse.getSituation() == situation.both_sale_and_rent || wantedHouse.getSituation() == situation.just_for_rent){
+                if (wantedHouse.getSituation() == situation.both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_rent){
                     contract.rent();
                     contract.save();
                     setOutput("You got the house \tEnjoy it :)");

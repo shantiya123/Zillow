@@ -31,4 +31,25 @@ public abstract class myview extends base {
 
     }
 
+    public house ListDetails(ArrayList<house> houses){
+        for (house h : houses){
+            setOutput(h.getSimpleDetails());
+        }
+        setOutput("You can see more details from each hose by Entering the exact ID \nID:");
+        String id = Answer();
+        house wantedHouse = null;
+        for(house i : houses){
+            if (i.getID().equals(id))
+                wantedHouse = i;
+        }
+        if (wantedHouse == null){
+            setOutput("Sorry the id didn't match ");
+            Redirect("start/Myhouses");
+        }else {
+            setOutput("house's information's \n==============");
+            setOutput(wantedHouse.getDetials());
+        }
+        return wantedHouse;
+    }
+
 }

@@ -1,6 +1,62 @@
 package views.myViews;
 
-import views.base;
+import Models.contracts.Contract;
+import Models.contracts.contractType;
+import Models.models;
+
+import java.util.ArrayList;
 
 public class myContracts extends myview {
+    {
+        ArrayList<Contract> myContracts= models.loadAll("Contracts");
+        setOutput("This are all of your Contracts from the houses you've put for rent :");
+        for (Contract ctt : myContracts){
+            if (ctt.getCostumer() == user && ctt.getContractType() == contractType.Rent){
+                setOutput(ctt.getSimpleDetails());
+            }
+        }
+        setOutput("This are all of your rented houses contracts :");
+        for (Contract ctt : myContracts){
+            if (ctt.getCostumer() == user && ctt.getContractType() == contractType.Rent){
+                setOutput(ctt.getSimpleDetails());
+            }
+        }
+        setOutput("You can see more details from each contract by Entering the exact ID \nID:");
+        String id = Answer();
+        Contract WantedContract = null;
+        for(Contract i : myContracts){
+            if (i.getID().equals(id))
+                WantedContract = i;
+        }
+        if (WantedContract == null){
+            setOutput("Sorry the id didn't match ");
+            Redirect("start/contracts");
+        }else {
+            setOutput("Contract's information's \n==============");
+            setOutput(WantedContract.getDetails());
+            while(true){
+                setOutput("(c)Cancel the contract by\n(l)Get back to all contracts\n(h)get back to main page");
+                String answer = Answer();
+                if (answer.equals("c")){
+                    WantedContract.DeActive();
+                    Redirect("start/contracts");
+                    break;
+                }else if (answer.equals("l")) {
+                    Redirect("start/contracts");
+                    break;
+                }
+                else if (answer.equals("h")){
+                    Redirect("start/hello");
+                    break;
+                }
+                else{
+                    setOutput("Sorry , the Command didn't match ");
+                }
+            }
+
+
+
+        }
+
+    }
 }
