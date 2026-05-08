@@ -3,7 +3,7 @@ package Controller;
 public class output {
     private String s;
 
-    public output(String s) throws InterruptedException {
+    public output(String s) {
         this.s = s;
         System.out.println(this.s);
     }

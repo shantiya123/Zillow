@@ -11,13 +11,13 @@ import java.util.ArrayList;
 public class Allhouses extends base {
     private ArrayList<house> allhouses = models.loadAll("House");
     {
-
         setOutput("List of all houses ");
-        setOutput("====================");
+        System.out.println("====================");
         for(house i : allhouses){
-            if (i.getSituation() != null)
+            if (i.getSituation() != null){
                 setOutput(i.getSimpleDetails());
                 setOutput("------------------------------------------------------");
+            }
         }
         setOutput("You can see more details from each hose by Entering the exact ID \nID:");
         String id = Answer();
@@ -50,6 +50,7 @@ public class Allhouses extends base {
                     }else{
                         setOutput("Sorry , Your budget is not enough");
                         Redirect("start/peyout");
+                        break;
                     }
 
                 }else{
@@ -76,6 +77,7 @@ public class Allhouses extends base {
 
 
         }
+        System.out.println("kiiiiiiir");
 
     }
 }

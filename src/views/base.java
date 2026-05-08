@@ -16,10 +16,26 @@ public abstract class base {
         commands.put("/h" , "start/hello");
 
     }
-    public static void setOutput(String outp) throws InterruptedException {
-        output output = new output(outp);
-    };
+    public static void outputEffect(String text) throws InterruptedException {
+        int time = 40 * (40/text.length());
+        for (char c : text.toCharArray()) {
+            System.out.print(c);
+            Thread.sleep(time);
+
+        }
+        System.out.println();
+    }
+    public static void setOutput(String outp) {
+        try {
+            outputEffect(outp);
+        } catch (InterruptedException e) {
+            // Restore the interrupted status (good practice)
+            Thread.currentThread().interrupt();
+            // Optionally log or ignore, but don't rethrow
+        }
+    }
     public static void Redirect(String path){
+        System.out.println(">>>>>>" + path);
         System.out.println("================================================");
         controller ctr = new controller(path);
     }
