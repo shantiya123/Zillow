@@ -39,6 +39,7 @@ public class myContracts extends myview {
                 String answer = Answer();
                 if (answer.equals("c")){
                     WantedContract.DeActive();
+                    WantedContract.update();
                     Redirect("start/contracts");
                     break;
                 }else if (answer.equals("l")) {

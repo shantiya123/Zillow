@@ -41,21 +41,38 @@ public class addAnewHouse extends base{
         int floors = Integer.parseInt(Answer());
         setOutput("In which erea are you ?:");
         int home_erea = Integer.parseInt(Answer());
-        //TODO: change this to currentUser
         //TODO: add Immidatesale
-        Users u = new Users("admin" , "reza","ghazavi" , "1234");
+        setOutput("Do you wanna put it for immediate sale ?It costs 200\n(y)Yes/(n)No");
+        String ims = Answer();
+        if (ims.equals("y")){
+            if (Users.getCurrentUser().getBallance() > 200)
+                Users.getCurrentUser().decreaseBalance(200);
+            else{
+                setOutput("Sorry you don't have enough budget fo this action ");
+                ims = "n";
+            }
+        }
+
+        //Users u = new Users("admin" , "reza","ghazavi" , "1234");
         if (housetype == type.Apartment){
-            Apartment apartment = new Apartment(Area , bedrooms , bathrooms , floors ,home_erea , u , situ);
+            Apartment apartment = new Apartment(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ);
+            if(ims.equals("y"))
+                apartment.setImmediateSale();
             apartment.save();
         } else if (housetype == type.Villa) {
             setOutput("Enter the erea of the yard ");
             int YardErea = Integer.parseInt(Answer());
-            Villa villa = new Villa(Area , bedrooms , bathrooms , floors ,home_erea , u , situ , YardErea);
+            Villa villa = new Villa(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ , YardErea);
+            if(ims.equals("y"))
+                villa.setImmediateSale();
+
             villa.save();
         } else if (housetype == type.Penthouse) {
             setOutput("Enter the area of the terrace");
             double TeraceErea = Integer.parseInt(Answer());
-            Penthouse penthouse = new Penthouse(Area , bedrooms , bathrooms , floors ,home_erea , u , situ , TeraceErea);
+            Penthouse penthouse = new Penthouse(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ , TeraceErea);
+            if(ims.equals("y"))
+                penthouse.setImmediateSale();
             penthouse.save();
         }
 

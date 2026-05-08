@@ -9,13 +9,15 @@ import Models.models;
 import java.util.ArrayList;
 
 public class Allhouses extends base {
-     private ArrayList<house> allhouses = models.loadAll("House");
+    private ArrayList<house> allhouses = models.loadAll("House");
     {
+
         setOutput("List of all houses ");
         setOutput("====================");
         for(house i : allhouses){
             if (i.getSituation() != null)
                 setOutput(i.getSimpleDetails());
+                setOutput("------------------------------------------------------");
         }
         setOutput("You can see more details from each hose by Entering the exact ID \nID:");
         String id = Answer();
@@ -27,25 +29,33 @@ public class Allhouses extends base {
 
         if (wantedHouse == null){
             setOutput("Sorry the id didn't match ");
-            Redirect("start/allhouses");
+            defaultRout("start/allhouses");
+
         }else {
             setOutput("house's information's \n==============");
             setOutput(wantedHouse.getDetials());
         }
-        setOutput("Choose an Option :\n(b)BUY \n(r)Rent\n(l)get back to list");
+        setOutput("Choose an Option :\n(b)BUY \n(r)Rent\n(l)get back to list \n(h)get back to the main page");
         while(true){
+            String answer = Answer();
             Contract contract = new Contract(Users.getCurrentUser() , wantedHouse);
-            if (Answer().equals("b")){
+            if (answer.equals("b")){
                 if (wantedHouse.getSituation() == situation.Both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_Sale){
-                    contract.Sale();
-                    contract.save();
-                    setOutput("The house is yours \tEnjoy it :)");
-                    Redirect("start/allhouses");
-                    break;
+                    if (Users.getCurrentUser().getBallance() >= wantedHouse.getPrice()){
+                        contract.Sale();
+                        contract.save();
+                        setOutput("The house is yours \tEnjoy it :)");
+                        Redirect("start/allhouses");
+                        break;
+                    }else{
+                        setOutput("Sorry , Your budget is not enough");
+                        Redirect("start/peyout");
+                    }
+
                 }else{
                     setOutput("Sorry this house is not for sale");
                 }
-            } else if (Answer().equals("r")) {
+            } else if (answer.equals("r")) {
                 if (wantedHouse.getSituation() == situation.Both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_rent){
                     contract.rent();
                     contract.save();
@@ -54,11 +64,16 @@ public class Allhouses extends base {
                     break;
                 }else
                     setOutput("Sorry this house is not for rent");
-            } else if (Answer().equals("l")) {
+            } else if (answer.equals("l")) {
                 Redirect("start/allhouses");
                 break;
-            }else
+            } else if (answer.equals("h")) {
+                Redirect("start/hello");
+            } else{
                 setOutput("Sorry ,unknown command!");
+            }
+                //
+
 
         }
 

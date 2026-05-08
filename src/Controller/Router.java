@@ -29,8 +29,7 @@ public class Router {
         Register("start/Myhouses" , Myhouses.class);
         Register("start/profile" , Profile.class);
         Register("start/allhouses" , Allhouses.class);
-
-
+        Register("start/Exit" , Exit.class);
     }
 
 
@@ -53,12 +52,9 @@ public class Router {
     public static void Rout(String path) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
         try{
             Class<? extends  base > controllerClass = urlPatterns.get(path);
-           // System.out.println(urlPatterns.isEmpty());
-            //System.out.println(urlPatterns.get("null/start/a"));
             if (controllerClass == null) {
                 base.setOutput("Sorry I couldn't recognize your command \ncall (/h) for returning to home");
-                String answeragain = base.Answer();
-                base.Redirect(base.lastcommands.get(answeragain));
+                base.Redirect(controller.getLastpath());
 
             }else {
                 base cbv = controllerClass.getDeclaredConstructor().newInstance();
@@ -66,6 +62,8 @@ public class Router {
         }catch (Exception e){
             e.printStackTrace();
         }
+
+
 
     }
 

@@ -20,7 +20,7 @@ public abstract class myview extends base {
         }
 
         for (house i : AllHouses){
-            if(i.getTenant().equals(user))
+            if(i.getTenant() != null && i.getTenant().equals(user))
                 MyrentedHouses.add(i);
         }
 

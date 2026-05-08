@@ -14,10 +14,7 @@ public class controller {
         this.path = path;
         if(path != null)
             setLastpath(path);
-        //System.out.println("I've set the path " + getLastpath());
-       // System.out.println(this.path);
         Router router = new Router(this.path);
-       // System.out.println(router);
     }
 
     public static void setLastpath(String lastpath) {

@@ -3,6 +3,7 @@ package Models.House;
 import Models.Users;
 import Models.models;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -114,11 +115,11 @@ public abstract class house extends models {
     public void delete() {
         ArrayList<house> houses = loadAll(getDbfile());
         house deleteItem = null;
-        System.out.println("my ID :"+ this.getID());
+        //System.out.println("my ID :"+ this.getID());
         for (house i: houses){
-            System.out.println("ID :::" + i.getID());
+            //System.out.println("ID :::" + i.getID());
             if (i.getID().equals(this.getID())){
-                System.out.println("fuck");
+          //      System.out.println("fuck");
                 deleteItem = i;
             }
         }
@@ -152,8 +153,15 @@ public abstract class house extends models {
     public abstract String getDetials();
 
     public String getSimpleDetails(){
-        return "House "+ this.getArea() +"metters from " + this.getOwner().getName() +
-                "in " + this.getHome_erea() + "ID :" + this.getID();
+        String type = " ";
+        if (this instanceof Apartment)
+            type = "Apartment";
+        else if (this instanceof Penthouse)
+            type = "Penthouse";
+        else if (this instanceof Villa)
+            type = "Villa";
+        return type + " " + this.getArea() +" metters from " + this.getOwner().getName() +
+                " in " + this.getHome_erea()+ " area " + "ID :" + this.getID();
     }
 
 }

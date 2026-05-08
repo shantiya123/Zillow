@@ -30,6 +30,7 @@ public class Contract extends models {
             this.costumer.decreaseBalance(amount);
             this.thehouse.getOwner().increaseBalance(amount);
             this.thehouse.setOwner(this.costumer);
+            this.thehouse.update();
         } else {
             DeActive();
         }
@@ -39,6 +40,7 @@ public class Contract extends models {
         setContractType(contractType.Rent);
         this.thehouse.setTenant(this.costumer);
         this.thehouse.setSituation(null);
+        this.thehouse.update();
     }
 
     public void setContractType(contractType contractType) {
@@ -81,11 +83,11 @@ public class Contract extends models {
     public void delete() {
         ArrayList<Contract> contracts = loadAll(getDbfile());
         Contract deleteItem = null;
-        System.out.println("my ID :"+ this.getID());
+        //System.out.println("my ID :"+ this.getID());
         for (Contract i: contracts){
-            System.out.println("ID :::" + i.getID());
+           // System.out.println("ID :::" + i.getID());
             if (i.getID().equals(this.getID())){
-                System.out.println("fuck");
+         //       System.out.println("fuck");
                 deleteItem = i;
             }
         }

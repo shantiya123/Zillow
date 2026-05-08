@@ -6,7 +6,7 @@ import Models.House.situation;
 public class Myhouses extends myview {
     {
         setOutput("These are all of your houses :");
-        house Wantedhouse = ListDetails(AllHouses);
+        house Wantedhouse = ListDetails(Myhouses);
         situation situ = null;
         if (Wantedhouse.getSituation() == null){
             setOutput("Do you wanna do anything with your property ?\t(s)Put your property for sale" +
@@ -26,13 +26,15 @@ public class Myhouses extends myview {
         }else{
             setOutput("Choose and action \t(d)Deleted your advertisement \t(l)Get back to list");
             String answer = Answer();
-            if (answer.equals("d"))
+            if (answer.equals("d")){
                 Wantedhouse.setSituation(null);
+                Wantedhouse.update();
+            }
             else if (answer.equals("l"))
                 Redirect("start/Myhouses");
             else
                 setOutput("Sorry , unknown command");
-                setOutput("start/Myhouses");
+                Redirect("start/Myhouses");
         }
 
     }

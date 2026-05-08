@@ -7,23 +7,35 @@ import java.util.ArrayList;
 public class Loginview extends base {
     {
         setOutput("Login page");
+        ArrayList<Users> users2 = Users.loadAll("Users");
+//        for (Users i : users2){
+//            System.out.println(i.getName());
+//        }
         setOutput("Enter your username :");
         String username = Answer();
         setOutput("Enter your Password :");
         String password = Answer();
-        ArrayList<Users> users= Users.loadAll("Users");
-        for (Users i : users){
-            if (i.getName().equals(username) && i.getPassword().equals(password)){
-                setOutput("Logged in");
-                //Users.setCurrentUser(i);
-                Redirect("start/Hello");
+        System.out.println("=========== second");
+//        for (Users i : users2){
+//            System.out.println(i.getName());
+//        }
+        Users loggedinUser = null;
+        for (Users i : users2){
+            System.out.println(i.getName());
+            if (i.getUsername().equals(username) && i.getPassword().equals(password)){
+                loggedinUser = i;
+                break;
             }
-            else{
-                setOutput("User name or password is incorrect \nchoose and action \n(s)Sign-up \n(l)log-in");
-                addcommand("s" , "start/signup");
-                addcommand("l" , "start/login");
-                RedirectbyCommand(Answer());
-            }
+        }
+        if (loggedinUser == null){
+            setOutput("User name or password is incorrect \nchoose and action \n(s)Sign-up \n(l)log-in");
+            addcommand("s" , "start/signup");
+            addcommand("l" , "start/login");
+            RedirectbyCommand(Answer());
+        } else {
+            Users.setCurrentUser(loggedinUser);
+            setOutput("logged in !!!");
+            Redirect("start/hello");
         }
 
     }
