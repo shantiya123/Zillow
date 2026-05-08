@@ -36,7 +36,7 @@ public class Allhouses extends base {
         while(true){
             Contract contract = new Contract(Users.getCurrentUser() , wantedHouse);
             if (Answer().equals("b")){
-                if (wantedHouse.getSituation() == situation.both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_Sale){
+                if (wantedHouse.getSituation() == situation.Both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_Sale){
                     contract.Sale();
                     contract.save();
                     setOutput("The house is yours \tEnjoy it :)");
@@ -46,7 +46,7 @@ public class Allhouses extends base {
                     setOutput("Sorry this house is not for sale");
                 }
             } else if (Answer().equals("r")) {
-                if (wantedHouse.getSituation() == situation.both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_rent){
+                if (wantedHouse.getSituation() == situation.Both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_rent){
                     contract.rent();
                     contract.save();
                     setOutput("You got the house \tEnjoy it :)");

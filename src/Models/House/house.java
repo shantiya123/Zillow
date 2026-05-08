@@ -3,12 +3,13 @@ package Models.House;
 import Models.Users;
 import Models.models;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
 public abstract class house extends models {
     public static Map<Integer , Double> erea_coefficient = new HashMap<>();
-
+    private static final long serialVersionUID = 1L;
     public static int Basepricepermetter = 100_000_000;
     private int Area ;
     private int bedrooms;
@@ -32,6 +33,7 @@ public abstract class house extends models {
         this.owner = owner;
         this.situation = situation;
         setID();
+        setDbfile("House");
     }
 
     {
@@ -103,7 +105,31 @@ public abstract class house extends models {
 
     @Override
     public void save() {
+        ArrayList<house> houses = loadAll(getDbfile());
+        houses.add(this);
+        saveAll(houses , getDbfile());
+    }
 
+    @Override
+    public void delete() {
+        ArrayList<house> houses = loadAll(getDbfile());
+        house deleteItem = null;
+        System.out.println("my ID :"+ this.getID());
+        for (house i: houses){
+            System.out.println("ID :::" + i.getID());
+            if (i.getID().equals(this.getID())){
+                System.out.println("fuck");
+                deleteItem = i;
+            }
+        }
+        houses.remove(deleteItem);
+        saveAll(houses, getDbfile());
+    }
+
+    @Override
+    public void update() {
+        this.delete();
+        this.save();
     }
 
     public int getArea() {

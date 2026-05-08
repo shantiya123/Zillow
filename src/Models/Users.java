@@ -3,6 +3,7 @@ package Models;
 import java.util.ArrayList;
 
 public class Users extends models{
+    private static final long serialVersionUID = 1L;
     private static Users currentUser;
 
     private String username;
@@ -25,6 +26,7 @@ public class Users extends models{
         this.last_name = last_name;
         this.password = password;
         setID();
+        setDbfile("Users");
     }
 
     public static void setCurrentUser(Users currentUser) {
@@ -33,18 +35,40 @@ public class Users extends models{
 
     @Override
     public void save() {
-        ArrayList<Users> users = loadAll("Users");
+        ArrayList<Users> users = loadAll(getDbfile());
         users.add(this);
-//        for (Users i : users)
-//            System.out.println("kir " + i.getName());
-        saveAll(users , "Users");
-//        for (Users i : users)
-//            System.out.println("kir 2" + i.getName());
-//        System.out.println("parsa has been saved ");
+        saveAll(users , getDbfile());
+    }
+
+    @Override
+    public void delete() {
+        ArrayList<Users> users = loadAll(getDbfile());
+        Users deleteItem = null;
+        System.out.println("my ID :"+ this.getID());
+        for (Users i: users){
+            System.out.println("ID :::" + i.getID());
+            if (i.getID().equals(this.getID())){
+                System.out.println("fuck");
+                deleteItem = i;
+
+            }
+        }
+        users.remove(deleteItem);
+        saveAll(users , getDbfile());
+    }
+
+    @Override
+    public void update() {
+        this.delete();
+        this.save();
     }
 
     public String getName() {
         return this.first_name + " " + this.last_name;
+    }
+
+    public void setFirst_name(String first_name) {
+        this.first_name = first_name;
     }
 
     public void setPassword(String password) {

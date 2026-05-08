@@ -4,7 +4,10 @@ import Models.House.house;
 import Models.Users;
 import Models.models;
 
+import java.util.ArrayList;
+
 public class Contract extends models {
+    private static final long serialVersionUID = 1L;
     //protected Users owner;
     protected Users costumer;
     protected house thehouse;
@@ -15,6 +18,8 @@ public class Contract extends models {
         //this.owner = owner;
         this.costumer = costumer;
         this.thehouse = thehouse;
+        setID();
+        setDbfile("Contracts");
     }
 
     public void Sale(){
@@ -67,6 +72,32 @@ public class Contract extends models {
 
     @Override
     public void save() {
+        ArrayList<Contract> contracts = loadAll(getDbfile());
+        contracts.add(this);
+        saveAll(contracts , getDbfile());
+    }
 
+    @Override
+    public void delete() {
+        ArrayList<Contract> contracts = loadAll(getDbfile());
+        Contract deleteItem = null;
+        System.out.println("my ID :"+ this.getID());
+        for (Contract i: contracts){
+            System.out.println("ID :::" + i.getID());
+            if (i.getID().equals(this.getID())){
+                System.out.println("fuck");
+                deleteItem = i;
+            }
+        }
+        contracts.remove(deleteItem);
+        saveAll(contracts, getDbfile());
+
+
+    }
+
+    @Override
+    public void update() {
+        this.delete();
+        this.save();
     }
 }

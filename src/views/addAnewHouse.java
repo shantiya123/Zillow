@@ -27,7 +27,7 @@ public class addAnewHouse extends base{
             case "2":
                 situ = situation.Just_for_Sale;
             case "3":
-                situ = situation.both_sale_and_rent;
+                situ = situation.Both_sale_and_rent;
         }
 
 

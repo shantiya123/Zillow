@@ -24,8 +24,8 @@ public abstract class base {
         controller ctr = new controller(path);
     }
     public void RedirectbyCommand(String command){
-        lastcommands.clear();
-        lastcommands.putAll(commands);
+        //lastcommands.clear();
+        //lastcommands.putAll(commands);
         String path = commands.get(command);
         Redirect(path);
     }

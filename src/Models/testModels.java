@@ -1,5 +1,9 @@
 package Models;
 
+import Models.House.Apartment;
+import Models.House.house;
+import Models.House.situation;
+
 import java.util.ArrayList;
 
 public class testModels {
@@ -12,14 +16,37 @@ public class testModels {
 //        //Users.saveAll(users , "DB.Users");
 //        Users parsa = new Users("Parsa" , "5126");
 //        parsa.save();
-//        Users riahi = new Users("riahi" , "123456");
-//        riahi.save();
-        Users kia = new Users("Kia" , "kiarash","Nematbakhsh" , "123456" );
-        kia.save();
-        ArrayList<Users> users1 = Users.loadAll("Users");
-        for (Users i : users1){
-            System.out.println(i.getName());
-        }
+        //Users reza = new Users("reza" , "reza " , "Ghazavi" , "1234");
+        //reza.save();
 
+//
+//        Users kia = new Users("Kia" , "kiarash","Nematbakhsh" , "123456" );
+//        //kia.save();
+//        reza.delete();
+
+        Users ali = new Users("alll" , "AAAAalirezaaaa" , "Talebi" , "5126");
+        ali.save();
+//        ArrayList<Users> users1 = Users.loadAll("Users");
+//        for (Users i : users1){
+//            System.out.println(i.getName());
+//        }
+//        ali.setFirst_name("BBBBalirezaaaa");
+//        ali.update();
+//        ArrayList<Users> users2 = Users.loadAll("Users");
+//        for (Users i : users2){
+//            System.out.println(i.getName());
+//        }
+//
+        Apartment a = new Apartment(100 , 2 ,1,1,1,ali, situation.Just_for_Sale);
+        a.save();
+        ArrayList<house> houses = house.loadAll("House");
+        for (house i : houses){
+            System.out.println(i.getSimpleDetails());
+        }
+        a.delete();
+        ArrayList<house> houses2 = house.loadAll("House");
+        for (house i : houses2){
+            System.out.println(i.getSimpleDetails());
+        }
     }
 }

@@ -19,7 +19,7 @@ public class Loginview extends base {
                 Redirect("start/Hello");
             }
             else{
-                setOutput("User name or password is incorrect \n choose and action \n (s)Sign-up \n (l)log-in");
+                setOutput("User name or password is incorrect \nchoose and action \n(s)Sign-up \n(l)log-in");
                 addcommand("s" , "start/signup");
                 addcommand("l" , "start/login");
                 RedirectbyCommand(Answer());
