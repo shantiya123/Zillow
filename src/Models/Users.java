@@ -35,8 +35,8 @@ public class Users extends models{
 
     @Override
     public void save() {
-        System.out.println("fuck");
-        System.out.println("I'm fucking saving " + this.getUsername());
+        //System.out.println("fuck");
+        //System.out.println("I'm fucking saving " + this.getUsername());
         ArrayList<Users> users = loadAll(getDbfile());
         //for (Users i : users)
 

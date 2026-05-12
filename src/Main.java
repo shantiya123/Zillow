@@ -5,7 +5,7 @@ import Models.Users;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-  //      Users.setCurrentUser(new Users("reza" , "reza" , "ghazavi" , "1234"));
+      //  Users.setCurrentUser(new Users("reza" , "reza" , "ghazavi" , "1234"));
         controller ctr = new controller("start");
     }
 }

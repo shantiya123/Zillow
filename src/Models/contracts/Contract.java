@@ -1,6 +1,7 @@
 package Models.contracts;
 
 import Models.House.house;
+import Models.House.situation;
 import Models.Users;
 import Models.models;
 
@@ -30,6 +31,7 @@ public class Contract extends models {
             this.costumer.decreaseBalance(amount);
             this.thehouse.getOwner().increaseBalance(amount);
             this.thehouse.setOwner(this.costumer);
+            System.out.println(this.thehouse.getOwner().getName());
             this.thehouse.update();
         } else {
             DeActive();
@@ -48,6 +50,8 @@ public class Contract extends models {
     }
 
     public void DeActive() {
+        this.getThehouse().setSituation(situation.Just_for_rent);
+        this.getThehouse().setTenant(null);
         this.isactive = false;
     }
 
@@ -65,11 +69,11 @@ public class Contract extends models {
     }
 
     public String getDetails(){
-        return "Owner :" + this.thehouse.getOwner().getName() + "Costumer :" + this.costumer.getName() +
-                "================" + this.thehouse.getDetials();
+        return "Owner \n:" + this.thehouse.getOwner().getName() + "Costumer :" + this.costumer.getName() +
+                "\n================\n" + this.thehouse.getDetials();
     }
     public String getSimpleDetails(){
-        return "owner :" + this.thehouse.getOwner().getName() + "price :"+this.thehouse.getPrice() + getID();
+        return "owner :" + this.thehouse.getOwner().getName() + " monthly rent :"+this.thehouse.getMounthlyrent() + " ID :" + getID();
     }
 
     @Override

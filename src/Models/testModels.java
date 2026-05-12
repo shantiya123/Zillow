@@ -4,6 +4,7 @@ import Models.House.Apartment;
 import Models.House.Penthouse;
 import Models.House.house;
 import Models.House.situation;
+import Models.contracts.Contract;
 
 import java.util.ArrayList;
 
@@ -17,6 +18,13 @@ public class testModels {
         System.out.println();
     }
     public static void main(String[] args) throws InterruptedException {
-
+//        Users ali = new Users("a" , "a " , "a" , "a");
+//        Apartment a = new Apartment(100 , 2 ,1,1,1,ali, situation.Just_for_Sale);
+//        ArrayList<house> houses= house.loadAll("House");
+//        for (house i : houses)
+//            System.out.println(i.getSimpleDetails());
+          ArrayList<Contract> contracts = Contract.loadAll("Contracts");
+          for (Contract i : contracts)
+              System.out.println(i.getSimpleDetails());
     }
 }

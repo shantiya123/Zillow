@@ -3,8 +3,8 @@ package Models.House;
 import Models.Users;
 
 public class Villa extends house{
-    private static double YardPricePerMeter = 40_000_000;
-    private static int FloorPremium = 60_000_000;
+    private static double YardPricePerMeter = 40;
+    private static int FloorPremium = 60;
     private int YardArea;
 
 

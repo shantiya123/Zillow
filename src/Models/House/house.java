@@ -11,7 +11,7 @@ import java.util.Map;
 public abstract class house extends models {
     public static Map<Integer , Double> erea_coefficient = new HashMap<>();
     private static final long serialVersionUID = 1L;
-    public static int Basepricepermetter = 100_000_000;
+    public static int Basepricepermetter = 100;
     private int Area ;
     private int bedrooms;
     private int bathrooms;
@@ -95,8 +95,9 @@ public abstract class house extends models {
     }
 
     public double getPrice() {
-        return price;
+        return Math.round(price * 1000.0)/1000.0;
     }
+
 
     public Users getTenant() {
         return tenant;

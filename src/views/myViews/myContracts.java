@@ -11,15 +11,22 @@ public class myContracts extends myview {
         ArrayList<Contract> myContracts= models.loadAll("Contracts");
         setOutput("This are all of your Contracts from the houses you've put for rent :");
         for (Contract ctt : myContracts){
-            if (ctt.getCostumer() == user && ctt.getContractType() == contractType.Rent){
+            if (ctt.getThehouse().getOwner().getID().equals(user.getID()) && ctt.getContractType() == contractType.Rent){
                 setOutput(ctt.getSimpleDetails());
+                System.out.println("------------------------------------------");
             }
         }
         setOutput("This are all of your rented houses contracts :");
         for (Contract ctt : myContracts){
-            if (ctt.getCostumer() == user && ctt.getContractType() == contractType.Rent){
-                setOutput(ctt.getSimpleDetails());
+            try {
+                if (ctt.getThehouse().getTenant().getID().equals(user.getID()) /*&& ctt.getContractType() == contractType.Rent*/){
+                    setOutput(ctt.getSimpleDetails());
+                    System.out.println("------------------------------------------");
+                }
+            }catch (Exception e){
+
             }
+
         }
         setOutput("You can see more details from each contract by Entering the exact ID \nID:");
         String id = Answer();
@@ -30,18 +37,24 @@ public class myContracts extends myview {
         }
         if (WantedContract == null){
             setOutput("Sorry the id didn't match ");
-            Redirect("start/contracts");
+            defaultRout("start/contracts");
         }else {
             setOutput("Contract's information's \n==============");
             setOutput(WantedContract.getDetails());
             while(true){
-                setOutput("(c)Cancel the contract by\n(l)Get back to all contracts\n(h)get back to main page");
+                setOutput("(c)Cancel the contract (It costs 1)\n(l)Get back to all contracts\n(h)get back to main page");
                 String answer = Answer();
                 if (answer.equals("c")){
-                    WantedContract.DeActive();
-                    WantedContract.update();
-                    Redirect("start/contracts");
-                    break;
+                    if (user.getBallance() > 1){
+                        user.decreaseBalance(1);
+                        user.update();
+                        WantedContract.DeActive();
+                        WantedContract.update();
+                        Redirect("start/contracts");
+                        break;
+                    }else{
+                        setOutput("You don't have enough money for this action ");
+                    }
                 }else if (answer.equals("l")) {
                     Redirect("start/contracts");
                     break;

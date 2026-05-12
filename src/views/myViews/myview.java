@@ -15,25 +15,28 @@ public abstract class myview extends base {
     protected ArrayList<house> MyForSaleHouses = new ArrayList<>();
     {
         for (house i : AllHouses){
-            if (i.getOwner().equals(user))
+           // System.out.println(" --=====>>> owner :" + i.getOwner().getID() + " user "+user.getID());
+            if (i.getOwner().getID().equals(user.getID()))
                 Myhouses.add(i);
         }
 
         for (house i : AllHouses){
-            if(i.getTenant() != null && i.getTenant().equals(user))
+            if(i.getTenant() != null && i.getTenant().getID().equals(user.getID()))
                 MyrentedHouses.add(i);
         }
 
         for (house i : AllHouses) {
-            if (i.getOwner().equals(user) && i.getSituation() != null)
+            if (i.getOwner().getID().equals(user.getID()) && i.getSituation() != null)
                 MyForSaleHouses.add(i);
         }
 
     }
 
     public house ListDetails(ArrayList<house> houses){
-        for (house h : houses){
+        //setOutput("fuck fuck fuck ");
+        for (house h : Myhouses){
             setOutput(h.getSimpleDetails());
+            System.out.println("-----------------------------------------------------------------");
         }
         setOutput("You can see more details from each hose by Entering the exact ID \nID:");
         String id = Answer();
@@ -44,7 +47,7 @@ public abstract class myview extends base {
         }
         if (wantedHouse == null){
             setOutput("Sorry the id didn't match ");
-            Redirect("start/Myhouses");
+            defaultRout("start/Myhouses");
         }else {
             setOutput("house's information's \n==============");
             setOutput(wantedHouse.getDetials());

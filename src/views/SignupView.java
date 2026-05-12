@@ -13,10 +13,7 @@ public class SignupView extends base{
         setOutput("And What's your last name ?");
         String last_name = Answer();
         setOutput("Enter a password: ");
-        String password = Answer();
-        setOutput("Enter password again:");
-        String passwordagain = Answer();
-        //TODO:CreateValidator's
+        String password = Validator.passwordValidator();
         Users user = new Users(username , first_name , last_name , password);
         user.save();
         setOutput("Account crated!!");

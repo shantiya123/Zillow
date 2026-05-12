@@ -9,9 +9,9 @@ public class Myhouses extends myview {
         house Wantedhouse = ListDetails(Myhouses);
         situation situ = null;
         if (Wantedhouse.getSituation() == null){
-            setOutput("Do you wanna do anything with your property ?\t(s)Put your property for sale" +
-                    "\t(r)Set your property for rent " +
-                    "\t(b)Set your property for both sale and rent");
+            setOutput("Do you wanna do anything with your property ?\n(s)Put your property for sale" +
+                    "\n(r)Set your property for rent " +
+                    "\n(b)Set your property for both sale and rent");
             String answer = Answer();
             if (answer.equals("s"))
                 situ = situation.Just_for_Sale;
@@ -23,18 +23,25 @@ public class Myhouses extends myview {
                 setOutput("Sorry , unknown command ");
                 Redirect("start/Myhouses");
             }
+        if (situ != null){
+            Wantedhouse.setSituation(situ);
+            defaultRout("start/Myhouses");
+        }
+
+
         }else{
-            setOutput("Choose and action \t(d)Deleted your advertisement \t(l)Get back to list");
+            setOutput("Choose and action \n(d)Deleted your advertisement \n(l)Get back to list");
             String answer = Answer();
             if (answer.equals("d")){
                 Wantedhouse.setSituation(null);
                 Wantedhouse.update();
+                defaultRout("start/Myhouses");
             }
             else if (answer.equals("l"))
                 Redirect("start/Myhouses");
             else
                 setOutput("Sorry , unknown command");
-                Redirect("start/Myhouses");
+                defaultRout("start/Myhouses");
         }
 
     }

@@ -14,10 +14,13 @@ public abstract class base {
         commands.put("/e" , "start/Exit");
         commands.put("/lo" , "start");
         commands.put("/h" , "start/hello");
+        commands.put("/b" , controller.getLastpath());
 
     }
     public static void outputEffect(String text) throws InterruptedException {
-        int time = 40 * (40/text.length());
+        int time = 50;
+        if (text.length() > 32)
+            time = 40 * (40/text.length());
         for (char c : text.toCharArray()) {
             System.out.print(c);
             Thread.sleep(time);
@@ -26,6 +29,7 @@ public abstract class base {
         System.out.println();
     }
     public static void setOutput(String outp) {
+        //System.out.println(outp);
         try {
             outputEffect(outp);
         } catch (InterruptedException e) {
@@ -35,8 +39,9 @@ public abstract class base {
         }
     }
     public static void Redirect(String path){
-        System.out.println(">>>>>>" + path);
-        System.out.println("================================================");
+        //System.out.println(">>>>>>" + path);
+        //System.out.println("================================================");
+        setOutput("===========================================");
         controller ctr = new controller(path);
     }
     public void RedirectbyCommand(String command){
@@ -55,14 +60,14 @@ public abstract class base {
     protected void addcommand(String command, String path){
 
         commands.put(command , path);
-        //System.out.println(commands);
+       // System.out.println(commands);
     }
     public void defaultRout(String path){
         setOutput("(h)the main page \n(p)profile \n(b)back");
         addcommand("h","start/hello");
         addcommand("p" , "start/profile");
-        addcommand("b" , "path");
+        addcommand("b" , path);
         String answer = Answer();
-        Redirect(answer);
+        RedirectbyCommand(answer);
     }
 }

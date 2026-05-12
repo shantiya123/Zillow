@@ -21,7 +21,7 @@ public class Loginview extends base {
 //        }
         Users loggedinUser = null;
         for (Users i : users2){
-            System.out.println(i.getName());
+        //    System.out.println(i.getName());
             if (i.getUsername().equals(username) && i.getPassword().equals(password)){
                 loggedinUser = i;
                 break;
