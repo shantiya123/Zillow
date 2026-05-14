@@ -87,11 +87,8 @@ public class Contract extends models {
     public void delete() {
         ArrayList<Contract> contracts = loadAll(getDbfile());
         Contract deleteItem = null;
-        //System.out.println("my ID :"+ this.getID());
-        for (Contract i: contracts){
-           // System.out.println("ID :::" + i.getID());
+         for (Contract i: contracts){
             if (i.getID().equals(this.getID())){
-         //       System.out.println("fuck");
                 deleteItem = i;
             }
         }

@@ -8,7 +8,7 @@ public class output {
         System.out.println(this.s);
     }
     {
-       // outputEffect(this.s);
+
     }
     private void outputEffect(String text) throws InterruptedException {
         for (char c : text.toCharArray()) {
@@ -18,7 +18,5 @@ public class output {
         System.out.println();
     }
 
-   /* public void print() throws InterruptedException {
-        this.outputEffect(this.s);
-    }*/
+
 }

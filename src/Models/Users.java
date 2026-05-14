@@ -35,11 +35,7 @@ public class Users extends models{
 
     @Override
     public void save() {
-        //System.out.println("fuck");
-        //System.out.println("I'm fucking saving " + this.getUsername());
         ArrayList<Users> users = loadAll(getDbfile());
-        //for (Users i : users)
-
         users.add(this);
         saveAll(users , getDbfile());
     }
@@ -48,11 +44,8 @@ public class Users extends models{
     public void delete() {
         ArrayList<Users> users = loadAll(getDbfile());
         Users deleteItem = null;
-      //  System.out.println("my ID :"+ this.getID());
-        for (Users i: users){
-        //    System.out.println("ID :::" + i.getID());
+       for (Users i: users){
             if (i.getID().equals(this.getID())){
-          //      System.out.println("fuck");
                 deleteItem = i;
 
             }

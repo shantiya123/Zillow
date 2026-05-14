@@ -1,11 +1,11 @@
 import Controller.controller;
 import Models.Users;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+//***************************           ************************************
+//The program runs in CLI . Open the program with terminal for better performance
+
 public class Main {
     public static void main(String[] args) {
-      //  Users.setCurrentUser(new Users("reza" , "reza" , "ghazavi" , "1234"));
         controller ctr = new controller("start");
     }
 }

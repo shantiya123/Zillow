@@ -29,26 +29,18 @@ public abstract class base {
         System.out.println();
     }
     public static void setOutput(String outp) {
-        //System.out.println(outp);
         try {
             outputEffect(outp);
         } catch (InterruptedException e) {
-            // Restore the interrupted status (good practice)
             Thread.currentThread().interrupt();
-            // Optionally log or ignore, but don't rethrow
         }
     }
     public static void Redirect(String path){
-        //System.out.println(">>>>>>" + path);
-        //System.out.println("================================================");
         setOutput("===========================================");
         controller ctr = new controller(path);
     }
     public void RedirectbyCommand(String command){
-        //lastcommands.clear();
-        //lastcommands.putAll(commands);
         String path = commands.get(command);
-        //System.out.println(path);
         Redirect(path);
     }
 
@@ -60,7 +52,6 @@ public abstract class base {
     protected void addcommand(String command, String path){
 
         commands.put(command , path);
-       // System.out.println(commands);
     }
     public void defaultRout(String path){
         setOutput("(h)the main page \n(p)profile \n(b)back");
@@ -69,5 +60,6 @@ public abstract class base {
         addcommand("b" , path);
         String answer = Answer();
         RedirectbyCommand(answer);
+
     }
 }

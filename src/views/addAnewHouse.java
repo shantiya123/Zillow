@@ -7,7 +7,6 @@ import java.util.*;
 
 public class addAnewHouse extends base{
     {
-        //Map<String , Class<? extends house>> hosetype = new HashMap<>();
         List<String> baseInformation = new ArrayList<>(Arrays.asList(""));
         setOutput("OK let's add a new house ");
         setOutput("which one do you have ? \n (1) Apartment \n (2) Penthouse \n (3) Villa");
@@ -28,8 +27,6 @@ public class addAnewHouse extends base{
                 situ = situation.Just_for_Sale;
             case "3":
                 situ = situation.Both_sale_and_rent;
-            //default:
-              //  Redirect("start/AddHouse");
         }
 
 
@@ -54,7 +51,6 @@ public class addAnewHouse extends base{
             }
         }
         Double price = null;
-        //Users u = new Users("admin" , "reza","ghazavi" , "1234");
         if (housetype == type.Apartment){
             Apartment apartment = new Apartment(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ);
             if(ims.equals("y"))

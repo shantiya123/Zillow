@@ -34,7 +34,6 @@ public abstract class models implements Serializable {
                                 new FileOutputStream(filename))
         ) {
             oos.writeObject(list);
-            //System.out.println("Success");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -45,7 +44,6 @@ public abstract class models implements Serializable {
     }
 
     public static <T> ArrayList<T> loadAll(String filename) {
-        //System.out.println(" Louading from :" + new File(filename).getAbsolutePath());
         try (
                 ObjectInputStream ois =
                         new ObjectInputStream(

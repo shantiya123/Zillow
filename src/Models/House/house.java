@@ -116,11 +116,8 @@ public abstract class house extends models {
     public void delete() {
         ArrayList<house> houses = loadAll(getDbfile());
         house deleteItem = null;
-        //System.out.println("my ID :"+ this.getID());
         for (house i: houses){
-            //System.out.println("ID :::" + i.getID());
             if (i.getID().equals(this.getID())){
-          //      System.out.println("fuck");
                 deleteItem = i;
             }
         }
