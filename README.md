@@ -1,93 +1,133 @@
-# Zillow
+A command-line real estate marketplace built with Java using Object-Oriented Programming principles.
+
+This project simulates a simplified version of Zillow or Divar where users can:
+- Create accounts
+- List houses
+- Buy properties
+- Rent properties
+- Create advertisements
+- Manage contracts
+- Track owned/rented houses
+
+This project started as a university OOP assignment but evolved into a larger system design exercise where I focused on building cleaner architecture and stronger object relationships.
+
+---
+
+## Features
+
+### User Management
+- User signup
+- Login system
+- Profile management
+
+### Property Management
+Users can:
+- Add new houses
+- View all listed houses
+- Manage owned properties
+- Track rented properties
+
+#### Supported Property Types
+- Apartment
+- Villa
+- Penthouse
+
+### Advertisement System
+Users can:
+- Create advertisements
+- Manage their advertisements
+- View available listings
+
+### Contract System
+The platform supports:
+- Buying contracts
+- Renting contracts
+- Contract tracking
+
+---
+
+## Architecture
+
+This project follows an MVC-inspired architecture:
+
+text
+src/
+├── Controller/
+├── Models/
+│   ├── House/
+│   ├── Contracts/
+│   └── Users.java
+└── views/
 
 
+### Models Layer
+Responsible for business logic and system entities.
 
-## Getting started
+House Model
+Built using inheritance to demonstrate OOP principles:
+- Inheritance: Apartment, Villa, and Penthouse inherit from the base House class.
+- Polymorphism & Abstraction: Specialized behaviors for different property types.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Controller Layer
+Responsible for application flow and routing logic (e.g., Router.java, controller.java).
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### View Layer
+Responsible for CLI interaction, including menus, user input, and navigation.
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## OOP Concepts Used
 
-```
-cd existing_repo
-git remote add origin https://hamgit.ir/shantiyapou/zillow.git
-git branch -M main
-git push -uf origin main
-```
+- Inheritance: Shared attributes across house types.
+- Encapsulation: Protecting data within objects.
+- Abstraction: Defining high-level property interfaces.
+- Polymorphism: Handling different property types through a single reference.
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://hamgit.ir/shantiyapou/zillow/-/settings/integrations)
+## Challenges Solved
 
-## Collaborate with your team
+- Managing object relationships: Coordinating how a user interacts with houses, advertisements, and contracts.
+- Maintainable CLI architecture: Decoupling business logic from the user interface to ensure scalability.
+- Data persistence: Implementing logic for managing application state and data.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+## Technologies Used
 
-Use the built-in continuous integration in GitLab.
+- Java
+- Object-Oriented Programming
+- CLI Architecture
+- MVC Design Pattern
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+---
 
-***
+## How to Run
 
-# Editing this README
+1. Clone the repository:
+  
+bash
+   git clone https://github.com/[YOUR_USERNAME]/[YOUR_REPO_NAME].git
+   
+   *(Note: Replace the placeholder with your actual repository link)*
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+2. Open the project in your preferred IDE (IntelliJ IDEA, Eclipse, or VS Code).
 
-## Suggestions for a good README
+3. Run the application:
+   Execute Main.java to start the CLI.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## What I Learned
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+This project helped me bridge the gap between knowing Java syntax and designing complex systems. It improved my understanding of object modeling, architecture design, and code organization.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Future Improvements
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Database integration (SQL)
+- Enhanced authentication
+- REST API implementation
+- Unit testing for core logic
+- Improved error handling and input validation
