@@ -11,7 +11,7 @@ public class Loginview extends base {
         setOutput("Enter your username :");
         String username = Answer();
         setOutput("Enter your Password :");
-        String password = Answer();
+        String password = hashpassword(Answer());
         System.out.println("=========== second");
         Users loggedinUser = null;
         for (Users i : users2){

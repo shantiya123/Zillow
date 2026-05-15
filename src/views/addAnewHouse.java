@@ -80,11 +80,7 @@ public class addAnewHouse extends base{
         setOutput("Do you wanna put it for immediate sale ?\n" +
                 "You can sale the property to real estate with 90% of price and give you money right now!!!" +
                 "\n(y)Yes/(n)No");
-//
-//        ArrayList<house> allhouses = house.loadAll("House");
-//        house the_house = allhouses.get(allhouses.toArray().length);
-        //System.out.println("kiiiiir" + thehouse.getSimpleDetails());
-        String ims = Answer();
+     String ims = Answer();
         if (ims.equals("y")) {
             thehouse.immediateSale();
             thehouse.save();

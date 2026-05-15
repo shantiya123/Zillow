@@ -24,10 +24,12 @@ public class Contract extends models {
     public void Buy(){
         setContractType(contractType.Sale);
         double amount = this.thehouse.getPrice();
+        Users owner = this.thehouse.getOwner();
         if(amount < this.costumer.getBallance()){
             this.thehouse.setSituation(null);
             this.costumer.decreaseBalance(amount);
-            this.thehouse.getOwner().increaseBalance(amount);
+            owner.increaseBalance(thehouse.getPrice());
+            owner.update();
             this.thehouse.setOwner(this.costumer);
             System.out.println(this.thehouse.getOwner().getName());
             this.thehouse.update();

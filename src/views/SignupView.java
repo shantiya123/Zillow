@@ -14,6 +14,7 @@ public class SignupView extends base{
         String last_name = Answer();
         setOutput("Enter a password: ");
         String password = Validator.passwordValidator();
+        password = hashpassword(password);
         Users user = new Users(username , first_name , last_name , password);
         user.save();
         setOutput("Account crated!!");

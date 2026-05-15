@@ -12,6 +12,7 @@ public class Villa extends house{
                  int home_erea, Users owner, situation situation ,int YardArea ) {
         super(area, rooms, bathrooms, floors, home_erea, owner, situation);
         this.YardArea = YardArea;
+        super.setBasePrice();
         CalculatePrice();
     }
 

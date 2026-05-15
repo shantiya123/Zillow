@@ -95,14 +95,24 @@ public class Validator extends base{
 
     public static String usernameValidator(){
         while (true){
-            String username = Answer();
-            ArrayList<Users> users = Users.loadAll("Users");
-            for(Users i : users){
-                if (i.getUsername().equals(username))
-                    setOutput("Sorry the username has been chosen :(");
-                else
+            try{
+                String username = Answer();
+                String user = null;
+                ArrayList<Users> users = Users.loadAll("Users");
+                for(Users i : users){
+                    if (i.getUsername().equals(username))
+                        user = username;
+                }
+                if (user != null){
+                    setOutput("This username has been chosen , Choose another one");
+                }else {
                     return username;
+                }
+            }catch (Exception e){
+                e.printStackTrace();
+                setOutput("Invalid input");
             }
+
         }
     }
 

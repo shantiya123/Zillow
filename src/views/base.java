@@ -1,13 +1,15 @@
 package views;
 
 import Controller.controller;
-import Controller.output;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
 public abstract class base {
+    private static final Scanner sc = new Scanner(System.in);
     private Map<String , String> commands = new HashMap<>();
     public static Map<String , String> lastcommands = new HashMap<>();
     {
@@ -45,8 +47,6 @@ public abstract class base {
     }
 
     public static String Answer(){
-
-        Scanner sc = new Scanner(System.in);
         return sc.nextLine();
     }
     protected void addcommand(String command, String path){
@@ -60,6 +60,24 @@ public abstract class base {
         addcommand("b" , path);
         String answer = Answer();
         RedirectbyCommand(answer);
+
+    }
+
+    public static String hashpassword(String password){
+        try{
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+
+            byte[] hashedBytes = md.digest(password.getBytes());
+
+            StringBuilder sb = new StringBuilder();
+
+            for (byte b : hashedBytes)
+                sb.append(String.format("%02x" , b));
+
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 }

@@ -88,6 +88,13 @@ public class Allhouses extends base {
 
                     } else {
                         setOutput("Sorry this house is not for sale");
+                        setOutput("But there is no problem \nWe will fix it for you (> -)\nOnly pay 3000\n(y)Yes/(n)No thanks");
+                        if (Answer().equals("y")){
+                            Users.getCurrentUser().decreaseBalance(3000);
+                            Users.getCurrentUser().update();
+                            wantedHouse.setSituation(situation.Just_for_Sale);
+                        }
+
                     }
                 } else if (answer.equals("r")) {
                     if (wantedHouse.getSituation() == situation.Both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_rent) {
@@ -110,7 +117,7 @@ public class Allhouses extends base {
             }
 
         }
-        //   System.out.println("kiiiiiiir");
+
 
     }
 }
