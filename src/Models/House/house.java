@@ -3,7 +3,6 @@ package Models.House;
 import Models.Users;
 import Models.models;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -149,6 +148,15 @@ public abstract class house extends models {
 
 
     public abstract String getDetials();
+
+    public void immediateSale(){
+        Users real_estate = Users.getReal_estate();
+        Users costumer = Users.getCurrentUser();
+        price = this.getPrice() * 0.9;
+        this.setOwner(real_estate);
+        this.setSituation(Models.House.situation.Both_sale_and_rent);
+        costumer.increaseBalance(price);
+    }
 
     public String getSimpleDetails(){
         String type = " ";

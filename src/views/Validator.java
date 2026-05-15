@@ -1,5 +1,9 @@
 package views;
 
+import Models.Users;
+
+import java.util.ArrayList;
+
 public class Validator extends base{
     public static Integer areaValidator(){
         Integer finalAnswer ;
@@ -40,7 +44,7 @@ public class Validator extends base{
                 if (answer == null){
                     setOutput("This field cannot be empty");
                     continue;
-                }if (answer > 1 && answer < 20)
+                }if (answer > 0 && answer < 20)
                     return answer;
                 setOutput("The number must be between 1 & 20");
             }catch (Exception e){
@@ -86,6 +90,19 @@ public class Validator extends base{
                 setOutput("InValid input ");
             }
 
+        }
+    }
+
+    public static String usernameValidator(){
+        while (true){
+            String username = Answer();
+            ArrayList<Users> users = Users.loadAll("Users");
+            for(Users i : users){
+                if (i.getUsername().equals(username))
+                    setOutput("Sorry the username has been chosen :(");
+                else
+                    return username;
+            }
         }
     }
 

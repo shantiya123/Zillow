@@ -26,7 +26,7 @@ public abstract class myview extends base {
         }
 
         for (house i : AllHouses) {
-            if (i.getOwner().getID().equals(user.getID()) && i.getSituation() != null)
+            if (i.getOwner().getID().equals(user.getID()) && (i.getSituation() == situation.Both_sale_and_rent) || i.getSituation() == situation.Just_for_Sale)
                 MyForSaleHouses.add(i);
         }
 
@@ -38,7 +38,7 @@ public abstract class myview extends base {
             setOutput(h.getSimpleDetails());
             System.out.println("-----------------------------------------------------------------");
         }
-        setOutput("You can see more details from each hose by Entering the exact ID \nID:");
+        setOutput("You can see more details from each house by Entering the exact ID \nID:");
         String id = Answer();
         house wantedHouse = null;
         for(house i : houses){

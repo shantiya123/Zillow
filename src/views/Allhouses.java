@@ -70,7 +70,7 @@ public class Allhouses extends base {
                 if (answer.equals("b")) {
                     if (wantedHouse.getSituation() == situation.Both_sale_and_rent || wantedHouse.getSituation() == situation.Just_for_Sale) {
                         if (Users.getCurrentUser().getBallance() >= wantedHouse.getPrice()) {
-                            contract.Sale();
+                            contract.Buy();
                             contract.save();
                             setOutput("The house is yours \tEnjoy it :)");
                             defaultRout("start/allhouses");

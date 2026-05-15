@@ -9,21 +9,19 @@ import java.util.ArrayList;
 
 public class Contract extends models {
     private static final long serialVersionUID = 1L;
-    //protected Users owner;
     protected Users costumer;
     protected house thehouse;
     protected boolean isactive = true;
     contractType contractType;
 
     public Contract(Users costumer, house thehouse) {
-        //this.owner = owner;
         this.costumer = costumer;
         this.thehouse = thehouse;
         setID();
         setDbfile("Contracts");
     }
 
-    public void Sale(){
+    public void Buy(){
         setContractType(contractType.Sale);
         double amount = this.thehouse.getPrice();
         if(amount < this.costumer.getBallance()){
@@ -38,6 +36,8 @@ public class Contract extends models {
         }
 
     }
+
+
     public void rent(){
         setContractType(contractType.Rent);
         this.thehouse.setTenant(this.costumer);

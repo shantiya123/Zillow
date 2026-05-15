@@ -5,6 +5,8 @@ import java.util.ArrayList;
 public class Users extends models{
     private static final long serialVersionUID = 1L;
     private static Users currentUser;
+    private static Users real_estate = new Users("real_estate" , "*** Real" , "Estate ***" , "@#$#$%#$%");
+
 
     private String username;
     private String first_name;
@@ -31,6 +33,10 @@ public class Users extends models{
 
     public static void setCurrentUser(Users currentUser) {
         Users.currentUser = currentUser;
+    }
+
+    public static Users getReal_estate() {
+        return real_estate;
     }
 
     @Override

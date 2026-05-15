@@ -10,13 +10,15 @@ public class Penthouse extends house{
     public Penthouse(int area, int rooms, int bathrooms,
                      int floors, int home_erea, Users owner, situation situation , double TerraceArea ) {
         super(area, rooms, bathrooms, floors, home_erea, owner, situation);
+        super.setBasePrice();
         this.TerraceArea = TerraceArea;
+        CalculatePrice();
 
     }
 
     @Override
     public void CalculatePrice() {
-        setPrice(getBaseprice() * LuxuryCoefficient + (TerraceArea * TerracePricePerMete));
+        setPrice(this.getBaseprice() * LuxuryCoefficient + (TerraceArea * TerracePricePerMete));
     }
 
     public double getTerraceArea() {

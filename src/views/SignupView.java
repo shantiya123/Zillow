@@ -7,7 +7,7 @@ import javax.naming.AuthenticationNotSupportedException;
 public class SignupView extends base{
     {
         setOutput("signup\nchoose your username :");
-        String username = Answer();
+        String username = Validator.usernameValidator();
         setOutput("what's your first name please?:");
         String first_name = Answer();
         setOutput("And What's your last name ?");

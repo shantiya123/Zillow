@@ -13,8 +13,11 @@ public class addAnewHouse extends base{
         type housetype = null;
         switch (Answer()){
             case "1":housetype = type.Apartment;
+                    break;
             case "2":housetype = type.Penthouse;
+                    break;
             case "3":housetype = type.Villa;
+                    break;
         }
 
 
@@ -23,10 +26,13 @@ public class addAnewHouse extends base{
         switch (Answer()){
             case "1":
                 situ = situation.Just_for_rent;
+                break;
             case "2":
                 situ = situation.Just_for_Sale;
+                break;
             case "3":
                 situ = situation.Both_sale_and_rent;
+                break;
         }
 
 
@@ -40,45 +46,51 @@ public class addAnewHouse extends base{
         int floors = Validator.roomfloorValidator();
         setOutput("In which erea are you ?:");
         int home_erea = Validator.HomeareaValidator();
-        setOutput("Do you wanna put it for immediate sale ?It costs 1\n(y)Yes/(n)No");
-        String ims = Answer();
-        if (ims.equals("y")){
-            if (Users.getCurrentUser().getBallance() > 1)
-                Users.getCurrentUser().decreaseBalance(1);
-            else{
-                setOutput("Sorry you don't have enough budget fo this action ");
-                ims = "n";
-            }
-        }
+
+        house thehouse = null;
         Double price = null;
         if (housetype == type.Apartment){
             Apartment apartment = new Apartment(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ);
-            if(ims.equals("y"))
-                apartment.setImmediateSale();
-            apartment.save();
+            thehouse = apartment;
+//            if(ims.equals("y"))
+//                apartment.setImmediateSale();
+            //apartment.save();
             price = apartment.getPrice();
         } else if (housetype == type.Villa) {
             setOutput("Enter the erea of the yard ");
             int YardErea = Validator.yardareaValidator();
             Villa villa = new Villa(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ , YardErea);
-            if(ims.equals("y"))
-                villa.setImmediateSale();
-
-            villa.save();
+//            if(ims.equals("y"))
+//                villa.setImmediateSale();
+            thehouse = villa;
+            //villa.save();
             price = villa.getPrice();
         } else if (housetype == type.Penthouse) {
             setOutput("Enter the area of the terrace");
-            double TeraceErea = Validator.areaValidator();
+            double TeraceErea = Validator.yardareaValidator();
             Penthouse penthouse = new Penthouse(Area , bedrooms , bathrooms , floors ,home_erea , Users.getCurrentUser() , situ , TeraceErea);
-            if(ims.equals("y"))
-                penthouse.setImmediateSale();
-            penthouse.save();
+            thehouse = penthouse;
+//            if(ims.equals("y"))
+//                penthouse.setImmediateSale();
+            //penthouse.save();
             price = penthouse.getPrice();
         }
         setOutput("The price of your property will be :" + price.toString());
-
         setOutput("your property has been Registered");
-
+        setOutput("Do you wanna put it for immediate sale ?\n" +
+                "You can sale the property to real estate with 90% of price and give you money right now!!!" +
+                "\n(y)Yes/(n)No");
+//
+//        ArrayList<house> allhouses = house.loadAll("House");
+//        house the_house = allhouses.get(allhouses.toArray().length);
+        //System.out.println("kiiiiir" + thehouse.getSimpleDetails());
+        String ims = Answer();
+        if (ims.equals("y")) {
+            thehouse.immediateSale();
+            thehouse.save();
+        }else{
+            thehouse.save();
+        }
         Redirect("start/profile");
     }
 

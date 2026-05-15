@@ -11,7 +11,7 @@ public class Apartment extends house{
 
     @Override
     public void CalculatePrice() {
-        setPrice(this.getBaseprice() * (1 + 0.3 * getBedrooms() * (1 + 0.01 * this.getFloors())));
+        setPrice(this.getBaseprice() * (1 + 0.03 * getBedrooms() * (1 + 0.01 * this.getFloors())));
     }
 
     @Override

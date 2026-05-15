@@ -1,11 +1,11 @@
 import Controller.controller;
 import Models.Users;
 
-//***************************           ************************************
-//The program runs in CLI . Open the program with terminal for better performance
 
+//**********>> For better efficiency run the program with terminal
 public class Main {
     public static void main(String[] args) {
-        controller ctr = new controller("start");
+        Users.setCurrentUser(new Users("reza" , "reza" , "ghazavi" , "1234"));
+        controller ctr = new controller("start/AddHouse");
     }
 }
