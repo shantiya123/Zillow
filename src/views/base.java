@@ -31,6 +31,8 @@ public abstract class base {
         System.out.println();
     }
     public static void setOutput(String outp) {
+       // System.out.println(outp);
+//   ****>> remove the comment and run the effect :)))
         try {
             outputEffect(outp);
         } catch (InterruptedException e) {
